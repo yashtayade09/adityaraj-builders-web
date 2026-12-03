@@ -268,7 +268,7 @@ export const OriginalWebsite: React.FC<OriginalWebsiteProps> = ({ onReplayIntro 
                   width="100%" 
                   height="100%" 
                   style={{ border: 0, minHeight: '200px', borderRadius: '16px' }} 
-                  allowFullScreen="" 
+                  allowFullScreen
                   loading="lazy" 
                   referrerPolicy="strict-origin-when-cross-origin"
                   title="Office Location Map"

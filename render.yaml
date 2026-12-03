@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: adityaraj-builders
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: "localhost,127.0.0.1"
+      - key: CSRF_TRUSTED_ORIGINS
+        value: "http://localhost:8000,http://127.0.0.1:8000"
+      - key: USE_HTTPS
+        value: "True"
+      - key: DATABASE_URL
+        sync: false
+      - key: INITIAL_OWNER_USERNAME
+        value: "adityaraj_owner"
+      - key: INITIAL_OWNER_EMAIL
+        value: "contact@adityarajbuilders.in"
+      - key: INITIAL_OWNER_PASSWORD
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: PORT
+        value: "8000"
+      - key: GUNICORN_WORKERS
+        value: "2"

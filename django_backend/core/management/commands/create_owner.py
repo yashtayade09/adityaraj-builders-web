@@ -1,7 +1,8 @@
 import os
 
+from django.conf import settings
 from django.contrib.auth.models import User
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 
 from core.seed import load_initial_data
 
@@ -12,7 +13,13 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         username = os.getenv('INITIAL_OWNER_USERNAME', 'adityaraj_owner')
         email = os.getenv('INITIAL_OWNER_EMAIL', 'contact@adityarajbuilders.in')
-        password = os.getenv('INITIAL_OWNER_PASSWORD', 'Adityaraj@2026')
+        password = os.getenv('INITIAL_OWNER_PASSWORD')
+        if not password:
+            if not settings.DEBUG:
+                raise CommandError('INITIAL_OWNER_PASSWORD must be configured for production.')
+            password = 'Adityaraj@2026'
+        if not settings.DEBUG and password == 'replace-with-a-strong-owner-password':
+            raise CommandError('Replace the placeholder INITIAL_OWNER_PASSWORD before deployment.')
 
         user = User.objects.filter(username=username).first()
         if user is None:
